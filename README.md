@@ -18,7 +18,7 @@ It answers in Portuguese, English or Spanish, works with text or photos (Grok vi
 Requires Node.js 18+ and an xAI API key from [console.x.ai](https://console.x.ai).
 
 ```bash
-git clone https://github.com/<your-user>/explica-facil.git
+git clone https://github.com/flavioau96/explica-facil.git
 cd explica-facil
 cp .env.example .env        # then put your XAI_API_KEY in .env
 npm start
