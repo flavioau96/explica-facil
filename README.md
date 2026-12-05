@@ -26,6 +26,12 @@ npm start
 
 Open http://localhost:3000.
 
+## Deploy (free)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/flavioau96/explica-facil)
+
+On [Render](https://render.com): **New → Blueprint**, pick this repo (it reads `render.yaml`), then set `XAI_API_KEY` in the service environment.
+
 
 
 ## Configuration
