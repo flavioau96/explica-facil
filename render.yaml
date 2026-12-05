@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: explica-facil
+    runtime: node
+    plan: free
+    buildCommand: "echo no build needed"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: XAI_API_KEY
+        sync: false
+      - key: GROK_MODEL
+        value: grok-4
+      - key: RATE_LIMIT_PER_HOUR
+        value: "20"

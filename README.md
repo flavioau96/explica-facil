@@ -26,6 +26,8 @@ npm start
 
 Open http://localhost:3000.
 
+
+
 ## Configuration
 
 | Variable       | Default               | Description                                   |
@@ -34,6 +36,7 @@ Open http://localhost:3000.
 | `GROK_MODEL`   | `grok-4`              | Any model listed in your xAI console          |
 | `XAI_BASE_URL` | `https://api.x.ai/v1` | API base URL                                  |
 | `PORT`         | `3000`                | HTTP port                                     |
+| `RATE_LIMIT_PER_HOUR` | `20`           | Max explanations per IP per hour              |
 
 ## How it works
 

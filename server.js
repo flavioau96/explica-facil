@@ -89,6 +89,23 @@ async function explain({ text, image, lang }) {
   return extractText(data);
 }
 
+// Simple in-memory rate limit per IP, so a public demo can't drain your API credits.
+const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_HOUR) || 20;
+const hits = new Map();
+function rateLimited(req) {
+  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress;
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (recent.length >= RATE_LIMIT) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 10000) hits.clear();
+  return false;
+}
+
 function sendJson(res, status, obj) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
   res.end(JSON.stringify(obj));
@@ -132,6 +149,9 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && req.url === "/api/explain") {
       if (!XAI_API_KEY) {
         return sendJson(res, 500, { error: "XAI_API_KEY is not set. Copy .env.example to .env and add your key." });
+      }
+      if (rateLimited(req)) {
+        return sendJson(res, 429, { error: "Muitos pedidos. Tente de novo mais tarde. / Too many requests, try again later." });
       }
       let payload;
       try {
