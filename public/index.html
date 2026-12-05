@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explica Fácil — documentos difíceis em palavras simples</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Explica Fácil</h1>
+      <p class="tagline">Cole um documento difícil ou envie uma foto. A gente explica em palavras simples.</p>
+    </header>
+
+    <form id="form">
+      <label for="text">Texto do documento</label>
+      <textarea id="text" rows="9" placeholder="Cole aqui o texto do contrato, conta, carta do INSS, bula..."></textarea>
+
+      <div class="row">
+        <label class="file">
+          <input type="file" id="image" accept="image/*">
+          <span id="file-label">📷 Enviar foto do documento</span>
+        </label>
+
+        <label class="lang">
+          Idioma
+          <select id="lang">
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+      </div>
+
+      <img id="preview" alt="Prévia da foto enviada" hidden>
+
+      <button type="submit" id="submit">Explicar</button>
+      <p class="privacy">Não envie senhas ou números de cartão. O texto é enviado para a API do Grok (xAI) para ser explicado.</p>
+    </form>
+
+    <section id="result" aria-live="polite" hidden></section>
+
+    <footer>
+      Projeto open source feito com a <a href="https://x.ai/api" target="_blank" rel="noopener">API do Grok</a>.
+      Isto não substitui um advogado ou médico.
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

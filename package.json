@@ -1,0 +1,15 @@
+{
+  "name": "explica-facil",
+  "version": "0.1.0",
+  "description": "Explains hard documents (contracts, bills, government letters) in plain language using the Grok API.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["grok", "xai", "accessibility", "plain-language", "civic-tech"],
+  "license": "MIT"
+}
