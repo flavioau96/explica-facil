@@ -2,6 +2,8 @@
 
 **Paste a hard document — or snap a photo of it — and get it explained in plain language.**
 
+🌐 **Live demo:** https://explica-facil.onrender.com
+
 Millions of people receive contracts, utility bills, government letters, court notices and medical leaflets they can't fully understand. Explica Fácil uses [Grok](https://x.ai/api) to turn them into four simple sections:
 
 1. **In short** — what the document is and why you got it
